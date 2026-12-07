@@ -1,6 +1,7 @@
 import type { Prompt } from "@/api/generated/public/schemas";
-import type { DataTableFeatures } from "@/components/table-features";
+import type { DataTableFeatures } from "@/components/datatable/table-features";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { RiArrowDownLine, RiArrowUpLine } from "@remixicon/react";
 import {
   createColumnHelper,
@@ -10,6 +11,28 @@ import {
 const columnHelper = createColumnHelper<DataTableFeatures, Prompt>();
 
 export const promptColumns = columnHelper.columns([
+  columnHelper.display({
+    id: "select",
+    header: ({ table }) => (
+      <Checkbox
+        checked={table.getIsAllPageRowsSelected()}
+        indeterminate={
+          table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()
+        }
+        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+        aria-label="Select all"
+      />
+    ),
+    cell: ({ row }) => (
+      <Checkbox
+        checked={row.getIsSelected()}
+        onCheckedChange={(value) => row.toggleSelected(!!value)}
+        aria-label="Select row"
+      />
+    ),
+    enableSorting: false,
+    enableHiding: false,
+  }),
   columnHelper.accessor("promptText", {
     header: ({ column }) => {
       return (
@@ -40,15 +63,10 @@ export const promptColumns = columnHelper.columns([
       );
     },
     cell: ({ renderValue }) => {
-      let text: string | null = renderValue();
-      let edit: boolean = false;
-
-      return edit ? (
-        <div>TEST</div>
-      ) : (
-        <div className="w-full" onClick={() => (edit = !edit)}>
-          {text}
-        </div>
+      return (
+        <>
+          <div className="w-full">{renderValue()}</div>
+        </>
       );
     },
   }),
