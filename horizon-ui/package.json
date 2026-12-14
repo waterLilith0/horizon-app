@@ -39,7 +39,7 @@
     "horizon-blocklist": "^1.0.0",
     "jotai": "^3.1.0",
     "lightgallery": "^3.0.0",
-    "motion": "^14.14.0",
+    "motion": "^15.0.1",
     "react": "^19.2.9",
     "react-dom": "^19.2.9",
     "react-dropzone": "^20.2.1",
